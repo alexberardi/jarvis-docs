@@ -59,7 +59,7 @@ To import a key from a backup QR code, tap **Import Key** (key icon, top-right o
 
 ## Software Updates
 
-The node's detail screen shows an update control gated by the node's `allow_updates` consent flag (node-setup >= 0.1.137; see [Update Policy](../clients/node-setup.md#update-policy)):
+The node's detail screen shows an update control gated by the node's `allow_updates` consent flag (node-setup >= 0.1.137; see [Update Policy](../clients/node-setup.md#updates)):
 
 - **Consent granted** --- An **Update** button appears when a new version is available, plus a **Remote updates enabled** toggle to revoke consent at any time.
 - **Consent refused** --- The Update button is replaced by an **Enable updates** button. Tapping it shows a confirmation modal explaining that the node will be allowed to download and install releases; confirming flips the gate on.

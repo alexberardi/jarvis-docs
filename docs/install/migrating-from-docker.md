@@ -2,7 +2,7 @@
 
 Before Jarvis Automation, Jarvis ran as a set of Docker containers, each service on its own port. That install is retired for new users, and it no longer installs out of the box: MinIO, which it depends on, is gone. An existing install keeps running, and its pages are kept, frozen, under [Legacy](../legacy/index.md). This page moves you to Jarvis Automation, a single program called `jarvisd`, on the same machine.
 
-Jarvis Automation is a **pre-release** (release candidate rc18.20). Builds are on the [releases page](https://github.com/alexberardi/jarvis-server/releases); each one is marked *Pre-release*, so open the newest and look under **Assets**. The commands below use `v0.1.0-rc18` as the example tag: replace it with the newest tag there.
+Jarvis Automation is a **pre-release** (release candidate rc18.24). Builds are on the [releases page](https://github.com/alexberardi/jarvis-server/releases); each one is marked *Pre-release*, so open the newest and look under **Assets**. The commands below use `v0.1.0-rc18` as the example tag: replace it with the newest tag there.
 
 ## Choose a path
 
@@ -101,7 +101,7 @@ Install with the script, and give it the option that stops the old install first
 === "Linux and macOS"
 
     ```sh
-    curl -fsSLO https://github.com/alexberardi/jarvis-server/releases/download/v0.1.0-rc18.20/install.sh
+    curl -fsSLO https://github.com/alexberardi/jarvis-server/releases/download/v0.1.0-rc18.24/install.sh
     less install.sh                         # read it first
     sh install.sh --stop-legacy             # asks for sudo
     ```
@@ -183,7 +183,7 @@ Options and other ways to point at the old database: [`jarvisd import-legacy`](.
 Recipes, meal plans and staples come over separately. While the old database is still running, export them with the script from the same release:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/alexberardi/jarvis-server/v0.1.0-rc18.20/scripts/legacy/recipes-export.sh
+curl -fsSLO https://raw.githubusercontent.com/alexberardi/jarvis-server/v0.1.0-rc18.24/scripts/legacy/recipes-export.sh
 less recipes-export.sh                  # read it first
 bash recipes-export.sh --out ~/recipes-export.tar.gz
 ```
@@ -357,7 +357,7 @@ Every version connects and shows in the app, and a node on 0.3.4 or later needs 
 |---|---|---|
 | 0.1.0–0.1.3 | Neither update nor reset. | Set it up again from a fresh SD card ([Voice node](voice-node.md)). |
 | 0.1.4–0.1.130 | Update, but not reset. | Update it from the app to 0.3.4 or later; that also lets it receive commands again. |
-| 0.1.131–0.1.149 | Update once you allow it; reset from 0.1.135, in some cases. | On the node's screen in the app, tap **Enable updates**, then update it. Before 0.1.137 the button is missing; see [Update policy](../clients/node-setup.md#update-policy). |
+| 0.1.131–0.1.149 | Update once you allow it; reset from 0.1.135, in some cases. | On the node's screen in the app, tap **Enable updates**, then update it. Before 0.1.137 the button is missing; see [Update policy](../clients/node-setup.md#updates). |
 | 0.2.0 (Docker node) | Reset, but not update. | Pull the newer node image and recreate its container. |
 | 0.3.1 | Update once you allow it, and reset. | Tap **Enable updates**, then update it to 0.3.4 or later; jokes and briefings don't work until then. |
 

@@ -2,7 +2,7 @@
 
 Clients are what you talk to Jarvis through: voice nodes, the mobile app and the desktop agent. Every client connects to one server, `jarvisd`, the Jarvis Automation server you installed on a Mac, a Windows PC or a Linux machine (see [Install](../install/index.md)).
 
-Jarvis Automation is a **pre-release** (release candidate rc18.20). Builds are on the [releases page](https://github.com/alexberardi/jarvis-server/releases); each one is marked *Pre-release*, so open the newest and look under **Assets**.
+Jarvis Automation is a **pre-release** (release candidate rc18.24). Builds are on the [releases page](https://github.com/alexberardi/jarvis-server/releases); each one is marked *Pre-release*, so open the newest and look under **Assets**.
 
 ```mermaid
 graph LR
@@ -30,7 +30,7 @@ Sign-in and the other services are served on 7700 too, each under its own path (
 
 ### [Voice node on a Raspberry Pi](node-setup.md)
 
-The main voice interface: a Raspberry Pi with a microphone and speaker that listens for "Hey Jarvis", sends what you say to the server and plays the reply. The Python node (`jarvis-node-setup`) is the supported one. A Go node (`install-pi.sh` from each server release) is an experimental preview.
+The main voice interface: a Raspberry Pi with a microphone and speaker that listens for "Hey Jarvis", sends what you say to the server and plays the reply. It is `jarvis-agent` with its Pi profile, installed with `install-pi.sh` from each server release.
 
 ### [Mobile app](node-mobile.md)
 

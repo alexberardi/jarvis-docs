@@ -66,11 +66,12 @@ def test_desktop_agent_anchor_points_at_the_steps(built_site):
     assert 'id="turn-on-website-access"' in _read(built_site, "agent", "browser", "index.html")
 
 
-def test_pi_node_is_marked_preview(built_site):
+def test_pi_node_is_the_supported_pi_node(built_site):
     body = _article(_read(built_site, "agent", "pi-node", "index.html"))
-    assert "preview" in body.lower()
-    assert "still the supported Pi node" in body
     assert "install-pi.sh" in body
+    assert "install-pi.sh | sudo sh" in (DOCS / "agent" / "pi-node.md").read_text(encoding="utf-8")
+    assert "preview" not in body.lower()
+    assert "still the supported Pi node" not in body
 
 
 def test_settings_page_says_auto_update_is_on_by_default():
