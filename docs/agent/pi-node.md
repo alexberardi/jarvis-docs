@@ -7,7 +7,7 @@ The same `jarvis-agent` runs as a voice node on a Raspberry Pi with the ReSpeake
 On the Pi:
 
 ```bash
-curl -fsSL https://github.com/alexberardi/jarvis-server/releases/download/v0.1.0-rc18.25/install-pi.sh | sudo sh
+curl -fsSL https://github.com/alexberardi/jarvis-server/releases/download/v0.1.0-rc18.26/install-pi.sh | sudo sh
 ```
 
 It sets up the Pi (the HAT overlay, ALSA, PulseAudio, networking), starts the node and restarts the Pi, which comes back in setup mode: pair it with **Add Node** in the mobile app. On a Pi that runs the old Python node, it takes over that node's identity instead.
