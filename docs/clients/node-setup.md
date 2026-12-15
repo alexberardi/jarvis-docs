@@ -2,7 +2,7 @@
 
 The Raspberry Pi voice node listens for "Hey Jarvis", sends what you say to your server and plays the reply. It is `jarvis-agent`, the same program as the [desktop agent](../agent/index.md), run with its Pi profile: the voice pipeline plus the ReSpeaker HAT's LEDs and button. Each server release carries it, with its installer, `install-pi.sh`.
 
-It talks to `jarvisd`, the Jarvis Automation server, at one address: `http://<server>:7700`. Install the server first (see [Install](../install/index.md)); Jarvis Automation is a **pre-release** (release candidate rc18.26).
+It talks to `jarvisd`, the Jarvis Automation server, at one address: `http://<server>:7700`. Install the server first (see [Install](../install/index.md)); Jarvis Automation is a **pre-release** (release candidate rc18.27).
 
 !!! note "The Python node is retired"
     The old Python node (`jarvis-node-setup` and its `install.sh`) is no longer the Pi node. A Pi that runs it moves to this one with the same install line, keeping its identity; see [Moving from the Python node](#moving-from-the-python-node).
@@ -12,7 +12,7 @@ It talks to `jarvisd`, the Jarvis Automation server, at one address: `http://<se
 You need a Raspberry Pi 4 or Pi Zero 2 W running **64-bit** Raspberry Pi OS, with the **ReSpeaker 2-Mics HAT v2.0** for the microphone, speaker, LEDs and button. On the Pi, run:
 
 ```bash
-curl -fsSL https://github.com/alexberardi/jarvis-server/releases/download/v0.1.0-rc18.26/install-pi.sh | sudo sh
+curl -fsSL https://github.com/alexberardi/jarvis-server/releases/download/v0.1.0-rc18.27/install-pi.sh | sudo sh
 ```
 
 That one line downloads the node and checks it against the release's signed checksums, sets up the Pi (the HAT, audio, Bluetooth and Wi-Fi), starts the node and restarts the Pi. Run it again at any time to repair a Pi.
