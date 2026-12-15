@@ -155,22 +155,15 @@ def test_node_setup_puts_the_user_install_before_developer_material():
     page = _read("clients/node-setup.md")
     headings = [line for line in page.splitlines() if line.startswith("## ")]
     names = [h[3:] for h in headings]
-    assert names[0] == "Quick Install"
+    assert names[0] == "Install"
     # Configuration and troubleshooting come before the developer section.
     dev = next(i for i, n in enumerate(names) if n.startswith("For developers"))
     assert any(n.startswith("Configuration") for n in names[:dev])
     assert any(n.startswith("Troubleshooting") for n in names[:dev])
-    # Old-stack material is gone.
-    for needle in ("jarvis-command-center", "/root/.jarvis", "../legacy/services/command-center.md"):
+    # Old-stack and Python-node material is gone.
+    for needle in ("jarvis-command-center", "/root/.jarvis", "../legacy/services/command-center.md",
+                   "core/voice_filters.py", "config.json", "ghcr.io/alexberardi/jarvis-node-audio"):
         assert needle not in page, needle
-    # The real wake gate, command-store CLI and config keys.
-    for needle in (
-        "core/voice_filters.py",
-        "not_for_me_escalated_quiet_seconds",
-        "scripts/command_store.py install",
-        "jarvis_config_service_url",
-        "jarvis_command_center_api_url",
-        "ghcr.io/alexberardi/jarvis-node-audio",
-        "http://<server>:7700/cc",
-    ):
+    # The Go node's own service, logs and setup mode.
+    for needle in ("systemctl status jarvis-agent", "journalctl -u jarvis-agent", "setup mode", "http://<server>:7700"):
         assert needle in page, needle

@@ -28,23 +28,23 @@ def _read(rel):
     return (DOCS / rel).read_text(encoding="utf-8")
 
 
-def test_python_node_install_line_is_on_the_current_release():
-    page = _read("clients/node-setup.md")
-    assert f"jarvis-node-setup/{NODE_SETUP_TAG}/install.sh | sudo bash" in page
-    assert "v0.3.1" not in page
-
-
-def test_go_pi_node_is_an_experimental_preview():
-    url = f"https://github.com/alexberardi/jarvis-server/releases/download/{SERVER_TAG}/install-pi.sh"
-    for rel in ("clients/node-setup.md", "install/voice-node.md"):
+def test_pi_pages_install_with_the_release_one_liner():
+    line = f"curl -fsSL https://github.com/alexberardi/jarvis-server/releases/download/{SERVER_TAG}/install-pi.sh | sudo sh"
+    for rel in ("clients/node-setup.md", "install/voice-node.md", "agent/pi-node.md"):
         page = _read(rel)
-        assert "install-pi.sh" in page, rel
-        assert re.search(r"experimental", page, re.IGNORECASE), rel
-    node_setup = _read("clients/node-setup.md")
-    assert url in node_setup
-    # The Python node stays the supported one; the Go node installs disabled until --activate.
-    assert "--activate" in node_setup
-    assert "supported" in node_setup
+        assert line in page, rel
+        # The Python node is retired: no page installs it, and no step needs a flag.
+        assert "jarvis-node-setup/" not in page, rel
+        assert "--activate" not in page, rel
+        assert "--setup-mode" not in page, rel
+        assert not re.search(r"experimental|preview", page, re.IGNORECASE), rel
+
+
+def test_pi_node_pairs_from_the_app_over_its_hotspot():
+    page = _read("clients/node-setup.md")
+    assert "**Add Node**" in page
+    assert "`jarvis-<id>`" in page
+    assert "--keep-python" in page
 
 
 def test_no_latest_download_links():

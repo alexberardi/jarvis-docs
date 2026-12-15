@@ -357,7 +357,7 @@ Every version connects and shows in the app, and a node on 0.3.4 or later needs 
 |---|---|---|
 | 0.1.0–0.1.3 | Neither update nor reset. | Set it up again from a fresh SD card ([Voice node](voice-node.md)). |
 | 0.1.4–0.1.130 | Update, but not reset. | Update it from the app to 0.3.4 or later; that also lets it receive commands again. |
-| 0.1.131–0.1.149 | Update once you allow it; reset from 0.1.135, in some cases. | On the node's screen in the app, tap **Enable updates**, then update it. Before 0.1.137 the button is missing; see [Update policy](../clients/node-setup.md#update-policy). |
+| 0.1.131–0.1.149 | Update once you allow it; reset from 0.1.135, in some cases. | On the node's screen in the app, tap **Enable updates**, then update it. Before 0.1.137 the button is missing; see [Update policy](../clients/node-setup.md#updates). |
 | 0.2.0 (Docker node) | Reset, but not update. | Pull the newer node image and recreate its container. |
 | 0.3.1 | Update once you allow it, and reset. | Tap **Enable updates**, then update it to 0.3.4 or later; jokes and briefings don't work until then. |
 
